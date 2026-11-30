@@ -15,13 +15,20 @@ data class PlayerInfo(
     val cardCount: Int
 )
 
+/** Sala a la que entra un cliente que no especifica ninguna. */
+const val DEFAULT_ROOM = "default"
+
 /** Mensajes que la app manda al servidor. */
 @Serializable
 sealed interface ClientMessage {
 
+    /**
+     * [room] es el código de la sala (lobby). Los teléfonos y las TVs con el mismo código
+     * comparten partida. Si se omite, se usa [DEFAULT_ROOM] (el JSON no lo incluye).
+     */
     @Serializable
     @SerialName("join")
-    data class Join(val name: String, val role: Role) : ClientMessage
+    data class Join(val name: String, val role: Role, val room: String = DEFAULT_ROOM) : ClientMessage
 
     @Serializable
     @SerialName("start")
