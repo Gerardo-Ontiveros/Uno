@@ -9,7 +9,7 @@ WORKDIR /app
 
 # bin/server (script de arranque) + lib/*.jar generados por installDist
 COPY build/install/server /app
-RUN chmod +x /app/bin/server
+RUN chmod -R a+rX /app && chmod a+x /app/bin/server
 
 USER uno
 ENV PORT=8080
