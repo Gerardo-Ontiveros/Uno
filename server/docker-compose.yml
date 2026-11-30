@@ -1,0 +1,23 @@
+# Antes de levantarlo: ./gradlew :server:installDist   (el Dockerfile solo copia ese resultado)
+#
+# No se publica ningún puerto al host (no hay `ports:`). `expose` solo documenta el 8080 dentro de
+# la red de Docker, que es por donde lo alcanzará cloudflared: http://uno-server:8080
+services:
+  uno-server:
+    build: .
+    image: uno-server:latest
+    container_name: uno-server
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+    expose:
+      - "8080"
+
+# Si cloudflared corre en OTRA red de Docker, únelo a esa red (ejemplo):
+#
+#   services:
+#     uno-server:
+#       networks: [cloudflared]
+#   networks:
+#     cloudflared:
+#       external: true
