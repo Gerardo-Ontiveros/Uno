@@ -61,8 +61,10 @@ import com.example.common.ui.CardView
 import com.example.common.ui.PlayerAvatar
 import com.example.common.ui.PurinButton
 import com.example.common.ui.PurinChip
+import com.example.common.ui.PurinCharacter
 import com.example.common.ui.PurinColors
 import com.example.common.ui.PurinText
+import com.example.common.ui.UnoPurinLogo
 import com.example.common.ui.toColor
 import kotlinx.coroutines.delay
 
@@ -118,19 +120,8 @@ private fun JoinScreen(onJoin: (String) -> Unit) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Box(
-            modifier = Modifier
-                .size(112.dp)
-                .shadow(8.dp, CircleShape)
-                .clip(CircleShape)
-                .background(PurinColors.Butter)
-                .border(4.dp, Color.White, CircleShape),
-            contentAlignment = Alignment.Center
-        ) {
-            PurinText("🍮", size = 56.sp)
-        }
-        Spacer(Modifier.height(20.dp))
-        PurinText("UNO", size = 64.sp, weight = FontWeight.Black, color = PurinColors.Brown)
+        UnoPurinLogo(size = 140.dp)
+        Spacer(Modifier.height(8.dp))
         PurinText("Edición pudín", size = 18.sp, color = PurinColors.Caramel, weight = FontWeight.Bold)
         Spacer(Modifier.height(32.dp))
         OutlinedTextField(
@@ -167,7 +158,7 @@ private fun LobbyScreen(players: List<String>, myName: String, onStart: () -> Un
             .padding(24.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            PurinText("🍮", size = 40.sp)
+            PurinCharacter(size = 48.dp)
             Spacer(Modifier.size(12.dp))
             Column {
                 PurinText("Sala de espera", size = 26.sp, weight = FontWeight.Black)
@@ -357,7 +348,7 @@ private fun TurnPanel(isMyTurn: Boolean, hasSelection: Boolean) {
             .padding(horizontal = 32.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        PurinText("🍮", size = 44.sp)
+        PurinCharacter(size = 56.dp)
         Spacer(Modifier.height(6.dp))
         PurinText(
             text = if (isMyTurn) "¡Es tu turno!" else "Esperando tu turno",
@@ -509,7 +500,7 @@ private fun GameOverScreen(winner: String, myName: String) {
                 .border(4.dp, Color.White, CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            PurinText(if (won) "🏆" else "🍮", size = 60.sp)
+            if (won) PurinText("🏆", size = 60.sp) else PurinCharacter(size = 84.dp)
         }
         Spacer(Modifier.height(20.dp))
         PurinText(

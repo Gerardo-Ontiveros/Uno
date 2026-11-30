@@ -38,6 +38,8 @@ import com.example.common.ui.PlayerAvatar
 import com.example.common.ui.PurinChip
 import com.example.common.ui.PurinColors
 import com.example.common.ui.PurinText
+import com.example.common.ui.UnoPurinLogo
+import com.example.common.ui.UnoPurinWordmark
 import com.example.common.ui.toColor
 
 @Composable
@@ -70,19 +72,8 @@ private fun LobbyView(players: List<String>) {
             modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(
-                modifier = Modifier
-                    .size(140.dp)
-                    .shadow(10.dp, CircleShape)
-                    .clip(CircleShape)
-                    .background(PurinColors.Butter)
-                    .border(5.dp, Color.White, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                PurinText("🍮", size = 72.sp)
-            }
+            UnoPurinLogo(size = 200.dp)
             Spacer(Modifier.height(16.dp))
-            PurinText("UNO", size = 96.sp, weight = FontWeight.Black, color = PurinColors.Brown)
             PurinText(
                 text = "Conéctate desde tu teléfono",
                 size = 26.sp,
@@ -168,8 +159,7 @@ private fun TableView(table: ServerMessage.State, lastPlayedBy: String?) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                PurinText("🍮", size = 36.sp)
-                PurinText("UNO", size = 40.sp, weight = FontWeight.Black, color = PurinColors.Brown)
+                UnoPurinWordmark(height = 44.dp)
             }
             PurinChip(
                 text = "Turno de ${table.turn}",
