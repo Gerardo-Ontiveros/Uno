@@ -7,8 +7,8 @@ import com.example.common.model.CardColor
 import com.example.common.model.ClientMessage
 import com.example.common.model.Role
 import com.example.common.model.ServerMessage
-import com.example.common.net.FakeGameConnection
 import com.example.common.net.GameConnection
+import com.example.common.net.ServerConfig
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,8 +29,8 @@ data class PhoneUiState(
 
 class PhoneViewModel : ViewModel() {
 
-    // Aquí se cambia a la conexión real cuando el servidor esté listo.
-    private val connection: GameConnection = FakeGameConnection(viewModelScope)
+    // Servidor real o simulado, según ServerConfig.USE_FAKE_CONNECTION.
+    private val connection: GameConnection = ServerConfig.createConnection(viewModelScope)
 
     private val _state = MutableStateFlow(PhoneUiState())
     val state: StateFlow<PhoneUiState> = _state.asStateFlow()
